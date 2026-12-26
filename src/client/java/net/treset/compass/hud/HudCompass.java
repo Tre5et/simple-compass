@@ -1,9 +1,8 @@
 package net.treset.compass.hud;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -39,13 +38,13 @@ public class HudCompass {
 
     private static final Minecraft minecraft = Minecraft.getInstance();
 
-    public static void handleCompass(GuiGraphicsExtractor ctx, DeltaTracker tracker) {
+    public static void handleCompass(GuiGraphicsExtractor ctx) {
         if(minecraft.gui.hud.isHidden() || (!shouldDrawDirections() && !shouldDrawWaypoints())) return;
         Entity camera = minecraft.getCameraEntity();
         if(camera == null) return;
 
-        float yaw = ((camera.getYRot(tracker.getGameTimeDeltaPartialTick(true)) % 360 + 360) % 360 / 360);
-        Vec3 position = camera.getPosition(tracker.getGameTimeDeltaPartialTick(true));
+        float yaw = ((camera.getYRot(ctx.deltaTracker().getGameTimeDeltaPartialTick(true)) % 360 + 360) % 360 / 360);
+        Vec3 position = camera.getPosition(ctx.deltaTracker().getGameTimeDeltaPartialTick(true));
         int windowWidth = minecraft.getWindow().getGuiScaledWidth();
 
         int directionSize = (int) (32 * Config.DIR_SIZE.getDouble());
@@ -81,7 +80,7 @@ public class HudCompass {
         double offset = size / 2D;
         double xPos = getPositionByAngle(angle, yaw, windowWidth);
         int x = Math.toIntExact(Math.round(xPos - offset));
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, 5, size, size);
+        ctx.blitSprite(GuiPipeline.TEXTURED, sprite, x, 5, size, size);
     }
 
     public static void renderCardinal(GuiGraphicsExtractor ctx, int index, float yaw, double windowWidth, int size) {

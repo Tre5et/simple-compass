@@ -1,6 +1,5 @@
 package net.treset.compass.mixin;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.treset.compass.hud.HudCompass;
@@ -12,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 public class HudMixin {
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"))
-    public void onRender(GuiGraphicsExtractor ctx, DeltaTracker tracker, CallbackInfo info) {
-        HudCompass.handleCompass(ctx, tracker); //draw compass
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    public void onRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        HudCompass.handleCompass(graphics); //draw compass
     }
 }
